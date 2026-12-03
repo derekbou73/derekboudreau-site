@@ -51,12 +51,12 @@
     <div>
       <h3>Triage before anything else</h3>
       <p>A senior search brings dozens of new postings a week. Most aren't worth a tailored application. The focus grid puts the strong fits with the best pay in the top left corner. That's where my time goes first.</p>
-      <p>Flags save me from surprises. They mark a posting Claude couldn't read or a role that asks for direct P&amp;L ownership. They also catch a company I've applied to before and a job that keeps getting reposted.</p>
+      <p>Flags save me from surprises. They catch a company I've applied to before and a job that keeps getting reposted.</p>
     </div>
     <div>
       <h3>Learning from the results</h3>
       <p>The Stats tab compares my interview rate across sources and levels and domains and pay bands. It sorts them into where to focus and what's been least fruitful so far.</p>
-      <p>Each source is checked against published benchmarks. Small groups swing a lot. So the page says to read them as direction and not proof.</p>
+      <p>Each source is checked against published benchmarks.</p>
     </div>
   </div>
   <div class="shots" style="--n:1;margin-top:28px">
@@ -77,21 +77,31 @@
   <h2>How it's built</h2>
   <p>Everything lives in one Postgres database. Jobs with their timelines live there. So do the leads and the company watchlist and the search criteria. The board and Claude are two doors into the same data.</p>
   <p>None of it runs on my laptop. It's a live web app hosted in the cloud. Vercel runs the board and the API and the MCP server. Neon runs the database. The daily scan is a scheduled Claude task. So the tracker works from my phone and Claude can reach it from anywhere.</p>
-  <div class="arch" role="img" aria-label="The board goes through the app API and Claude goes through the MCP server. Both use the same shared rules to reach one Postgres database.">
-    <div class="node a1">Board<span>The web page</span></div>
-    <div class="arr r1">→</div>
-    <div class="node a2">App API<span>After Google sign-in</span></div>
-    <div class="node b1 cl">Claude<span>Chat · daily scan · workflow</span></div>
-    <div class="arr r2">→</div>
-    <div class="node b2 cl">MCP server<span>OAuth · 21 tools</span></div>
-    <div class="arr m1">→</div>
-    <div class="node c1">Shared rules<span>One path for every read and write</span></div>
-    <div class="arr m2">→</div>
-    <div class="node d1 db">Postgres on Neon<span>Jobs · leads · watchlist · criteria</span></div>
+  <div class="arch" role="img" aria-label="System diagram. I use the board through the app API after Google sign-in. Claude runs the daily scan, chat and the application workflow through the MCP server. Both paths read and write through the same shared rules to one Postgres database on Neon. The workflow saves each application folder to a GitHub repository for version history.">
+    <div class="frame fv"><i>Vercel</i></div>
+    <div class="frame fn"><i>Neon</i></div>
+    <div class="node a1">Board<span>Leads · board · stats on phone or laptop</span><em class="steps"><b>2</b><b>3</b><b>5</b></em></div>
+    <div class="arr r1" aria-hidden="true">⇄</div>
+    <div class="node a2">App API<span>Google sign-in · approved users only</span></div>
+    <div class="grp b1"><div class="gl">Claude</div>
+      <div class="chip"><b>1</b><div>Daily scan<span>6 AM scheduled task adds new leads</span></div></div>
+      <div class="chip"><b>4</b><div>Application workflow<span>Fit summary and drafts</span></div></div>
+      <div class="chip"><b class="no"></b><div>Chat<span>Ask about or update any job</span></div></div>
+    </div>
+    <div class="arr r2" aria-hidden="true">⇄</div>
+    <div class="node b2">MCP server<span>OAuth 2.1 · 21 tools</span></div>
+    <div class="arr m1" aria-hidden="true">⇄</div>
+    <div class="arr m1b" aria-hidden="true">⇄</div>
+    <div class="node c1">Shared rules<span>One path for every read and write</span><ul><li>Skips leads already seen</li><li>Logs each move to the job's timeline</li></ul></div>
+    <div class="arr m2" aria-hidden="true">⇄</div>
+    <div class="node d1 db">Postgres<span>One database for both doors</span><ul><li>Jobs and timelines</li><li>Leads</li><li>Company watchlist</li><li>Search criteria</li></ul></div>
+    <div class="arr dn" aria-hidden="true">↓</div>
+    <div class="node e1 lc">GitHub<span>Application folders with the job description, fit summary and drafts. Every version is kept.</span></div>
+    <div class="key"><em><b>1</b>Scan</em><em><b>2</b>Triage</em><em><b>3</b>Decide</em><em><b>4</b>Prepare</em><em><b>5</b>Learn</em><span>The numbers match the steps above.</span></div>
   </div>
   <p class="note" style="margin-top:10px">Hosted on Vercel · database on Neon · daily scan scheduled in Claude</p>
   <p style="margin-top:18px">The board talks to the app's API. Claude connects through an MCP server and gets 21 tools to read and update the tracker. Both go through the same rules underneath. Any AI assistant that speaks MCP could work with the same data.</p>
-  <p>The application folders are the one part that lives on my computer. Claude files the job description and fit summary and drafts next to my other resumes.</p>
+  <p>The application folders live in a GitHub repository instead of on my computer. Each job description, fit summary and draft is versioned. I can see what changed between drafts and roll back if an edit goes wrong.</p>
 </div></section>
 
 <section><div class="wrap">
