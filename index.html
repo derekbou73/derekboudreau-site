@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derek Boudreau</title>
+<meta name="description" content="Derek Boudreau, AI and data product leader in Decatur, GA. Product work, side projects and how to reach me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, first person, confident without hype. Clean and minimal, as Derek asked.
+   IDEA: a well-set personal page, closer to a good notebook than a resume.
+   PICTURE: the type itself, plus a quiet "now" card instead of a big illustration.
+   COLOUR and TYPE: white and near-black, one deep teal accent. Instrument Sans throughout.
+   LAYOUT: one narrow reading column, generous air, sections separated by thin rules. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101314);--ink:light-dark(#15181a,#e9ecec);--mute:light-dark(#5d6468,#9aa3a6);--rule:light-dark(#e6e8e9,#262c2e);--acc:light-dark(#0b5d63,#5fc0c6);--card:light-dark(#f6f7f7,#171c1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,20px)}
+h2{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 28px;letter-spacing:.01em}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px;font-weight:600;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}
+section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--rule)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.name{font-weight:700;color:var(--ink);text-decoration:none;font-size:17px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:6px}
+.nav a:hover{color:var(--ink);background:var(--card)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="name" href="#top">Derek Boudreau</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Work</a><a href="#building">Building</a><a href="#path">Path</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding:clamp(56px,9vw,116px) 0 clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px 56px;align-items:start}
+.hero .txt{grid-column:1}
+.photo{grid-column:2;grid-row:1;width:220px;aspect-ratio:1;border-radius:18px;object-fit:cover;display:block;margin-top:8px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.photo{grid-column:1;grid-row:auto;width:112px;border-radius:50%;margin:0}}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0 0 24px;font-weight:600;text-wrap:balance;max-width:17ch}
+.lede{font-size:19px;color:var(--mute);max-width:58ch}
+.lede strong{color:var(--ink);font-weight:500}
+.now{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:start;background:var(--card);border-radius:14px;padding:22px 24px;max-width:640px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:8px;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 50%,transparent);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.now p{margin:0;font-size:16px}
+.now b{font-weight:600}
+.links{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;font-size:16px}
+</style>
+<main id="top">
+<div class="wrap hero">
+  <img class="photo" src="derek.jpg" width="220" height="220" alt="Derek Boudreau">
+  <div class="txt">
+  <h1>I turn new technology into products people adopt and pay for.</h1>
+  <p class="lede">I'm an <strong>AI and data product leader</strong> in Decatur, Georgia. Most recently I was Chief Product Officer at IntelePeer. I started there as the only product person and grew a team of up to 15 building AI agents and data products. I also build my own products with Claude Code and Cursor.</p>
+  <div class="now">
+    <span class="dot" aria-hidden="true"></span>
+    <p><b>Now:</b> looking for my next product leadership role in AI and data. On the side I'm building <a href="#building">Rosie and Had It Long?</a> on the side.</p>
+  </div>
+  <div class="links">
+    <a href="#contact">Get in touch</a>
+    <a href="https://www.linkedin.com/in/derekboudreau">LinkedIn</a>
+  </div>
+  </div>
+</div>
+
+<style>
+.stories{display:grid;gap:44px}
+.story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 32px}
+.where{font-size:14px;color:var(--mute);padding-top:4px;line-height:1.45}
+.where b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.story p{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;color:var(--mute);white-space:nowrap}
+.facts li b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.story{grid-template-columns:1fr}.where b{display:inline;margin-right:6px}}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <div class="stories">
+
+    <article class="story">
+      <div class="where"><b>IntelePeer</b>2026</div>
+      <div>
+        <h3>From custom builds to a catalog of AI agents</h3>
+        <p>Every customer was getting a one-off build. That was slow and hard to scale. We moved our investment into a catalog of reusable AI agent workflows for voice and SMS that could automate over 40% of inbound interactions. Customers set them up in a simple UI and went live in hours with no custom work.</p>
+        <ul class="facts"><li><b>9</b> live agent workflows</li><li>Dental agent in <b>100+</b> practices</li><li>Margins around <b>70%</b></li></ul>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="where"><b>IntelePeer</b>2023–2026</div>
+      <div>
+        <h3>Building an AI platform from scratch with one engineer</h3>
+        <p>I joined as the only product person on AI and data. We built a conversational AI platform before mature agent frameworks existed. Then we shipped agents that booked appointments and placed calls and took payments. I owned the voice experience end to end and kept latency under 3 seconds. I also worked with legal and security on five layers of guardrails.</p>
+        <ul class="facts"><li>AI revenue up <b>30%+</b></li><li><b>30+</b> customers</li><li>Implementation <b>120 → under 60</b> days</li><li><b>99.999%</b> uptime</li></ul>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="where"><b>NICE Nexidia</b>2018–2023</div>
+      <div>
+        <h3>Shipping AI before it was mainstream</h3>
+        <p>I ran a research team of about eight that tried new AI ideas and shipped what proved out. That included our own speech recognition plus real-time call scoring and automatic call summaries. We launched real-time agent assist with a large US enterprise to guide human agents through live calls. Accuracy became a core product metric and reached the high 90s.</p>
+        <ul class="facts"><li>Used by <b>hundreds</b> of Fortune 1000 companies</li><li>Teams in <b>4</b> locations</li></ul>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="where"><b>Nexidia</b>2015–2018</div>
+      <div>
+        <h3>Turning custom data work into a framework</h3>
+        <p>Getting customer data into our analytics meant a custom build every time. I wrote the specs for a workflow engine built from reusable pieces and kept at it until every customer ran on it. We also brought text analytics into the voice platform. It was one of the industry's first combined speech and text products.</p>
+        <ul class="facts"><li>NICE Impact Award <b>2016</b></li></ul>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<style>
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.build{background:var(--card);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.build h3{font-size:19px;margin:0}
+.build .tag{font-size:14px;color:var(--mute);margin:0 0 6px}
+.build p{font-size:16px;margin:0 0 10px}
+.build .stack{font-size:13.5px;color:var(--mute);margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.build a.go{font-size:15px;font-weight:500;text-decoration:none}
+.build a.go:hover{text-decoration:underline}
+.gos{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.go.ext{color:var(--mute);font-size:14.5px;font-weight:400}
+.intro{color:var(--mute);margin-bottom:28px}
+@media(max-width:700px){.builds{grid-template-columns:1fr}}
+</style>
+<section id="building"><div class="wrap">
+  <h2>Things I'm building</h2>
+  <p class="intro">Side projects I design and build myself with Claude Code and Cursor. They keep me close to the tools and let me test product ideas with real users.</p>
+  <div class="builds">
+    <article class="build">
+      <h3>Rosie</h3>
+      <p class="tag">A calm morning briefing for busy families</p>
+      <p>Family plans are scattered across several inboxes. Rosie reads the last day of email with read-only access. Each morning she sends one short briefing on what needs attention. Email bodies are never stored.</p>
+      <span class="gos"><a class="go" href="rosie.html">How I built it →</a><a class="go ext" href="https://rosiemyrobot.com">rosiemyrobot.com</a></span>
+      <p class="stack">Next.js · Neon · Gmail API · Claude. Onboarding waitlist users now.</p>
+    </article>
+    <article class="build">
+      <h3>Had It Long?</h3>
+      <p class="tag">Stories for cars at car meets</p>
+      <p>Owners and visitors often miss each other at car meets. A QR card tucked in the window opens the car's story with no app. Visitors can leave the owner a private note or save the car.</p>
+      <span class="gos"><a class="go" href="haditlong.html">How I built it →</a><a class="go ext" href="https://haditlong.com">haditlong.com</a></span>
+      <p class="stack">Next.js · Vercel · Neon · Resend. Recruiting owners for testing.</p>
+    </article>
+    <article class="build">
+      <h3>Job search system</h3>
+      <p class="tag">My own job search run like a product</p>
+      <p>A daily scan finds and rates new roles and shows where effort pays off. For each role worth pursuing Claude builds a folder with a fit and gap analysis plus a draft resume and cover letter. Stats show what's working.</p>
+      <span class="gos"><a class="go" href="jobtracker.html">How I built it →</a><span class="go ext">Private tool</span></span>
+      <p class="stack">Next.js · Neon · MCP server · scheduled Claude tasks.</p>
+    </article>
+    <article class="build">
+      <h3>aircooled.ai</h3>
+      <p class="tag">An AI expert for classic air-cooled Porsches</p>
+      <p>A chat assistant for air-cooled Porsches from 1948 to 1999. Ask it about a 356 or 911 or 914. It stays on topic and keeps your past chats. It can also save a summary as a PDF.</p>
+      <a class="go" href="https://www.aircooled.ai/">aircooled.ai →</a>
+      <p class="stack">React · Node · OpenAI. An early build from 2025.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 32px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.path li:last-child{border-bottom:0}
+.yrs{color:var(--mute);font-size:15px;white-space:nowrap;padding-top:2px}
+.role{font-weight:600}
+.org{color:var(--mute);font-size:15.5px}
+@media(max-width:640px){.path li{grid-template-columns:1fr}}
+.also{margin-top:28px;color:var(--mute);font-size:15.5px}
+</style>
+<section id="path"><div class="wrap">
+  <h2>The path so far</h2>
+  <ol class="path">
+    <li><span class="yrs">2023 – 2026</span><div><div class="role">Chief Product Officer · VP, AI and Data Product · Sr. Director, AI Product</div><div class="org">IntelePeer · Atlanta (remote)</div></div></li>
+    <li><span class="yrs">2015 – 2023</span><div><div class="role">Manager, Product Management · Senior Product Manager</div><div class="org">NICE Nexidia · Atlanta. NICE acquired Nexidia in 2016.</div></div></li>
+    <li><span class="yrs">Earlier</span><div><div class="role">Product Manager and Program Director at Avaya</div><div class="org">Plus Cambridge Technology Partners and IBM Global Services. I started out writing code. I also spent time in real estate development and launched a 100+ seat café.</div></div></li>
+  </ol>
+  <p class="also">Spoke at Microsoft Ignite 2025 on AI agent memory · President's Club 2025 · B.S. in Business Administration from Bryant University</p>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.off{list-style:none;padding:0;margin:0}
+.off li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.off li:last-child{border-bottom:0}
+.off span{display:block;color:var(--mute);font-size:14.5px}
+@media(max-width:720px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I do my best work at the leading edge. That's where a new technology is real but nobody has figured out the product yet. I like to sit with customers and prototype early. I look for problems where reuse beats one-off builds.</p>
+      <p>I also care a lot about the people side. Some of my favorite work has been growing product teams from one person and coaching PMs into leaders.</p>
+    </div>
+    <ul class="off" aria-label="Off the clock">
+      <li>Board member and grant chair<span>Community Center of South Decatur</span></li>
+      <li>Former president<span>Oakhurst Neighborhood Association</span></li>
+      <li>Air-cooled Porsches<span>The reason for Had It Long? and aircooled.ai</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.contact h3{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.01em;margin-bottom:16px}
+.cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0c1213)}
+.btn:hover{border-color:var(--acc)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+</style>
+<section id="contact" class="contact"><div class="wrap">
+  <h3>Let's talk.</h3>
+  <p>I'm open to product leadership roles in AI and data. I'm also always happy to compare notes with other builders.</p>
+  <p style="color:var(--mute)">derekboudreau@gmail.com</p>
+  <div class="cl">
+    <a class="btn p" href="mailto:derekboudreau@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/derekboudreau">LinkedIn</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Derek Boudreau · Decatur, GA · derekboudreau.me</div></footer>
+</body>
+</html>

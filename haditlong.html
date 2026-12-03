@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Had It Long? · Derek Boudreau</title>
+<meta name="description" content="Had It Long?, a QR card in the car window that shares a car's story at car meets, with no app needed. A side project by Derek Boudreau.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Derek Boudreau</a>
+  <a class="back" href="index.html#building">← All projects</a>
+</div></header>
+
+<main>
+<div class="wrap head">
+  <p class="kicker">Side project · 2026 to now</p>
+  <h1>Had It Long? Every car at a meet has a story</h1>
+  <p class="lede">At car meets owners step away and visitors walk past without hearing the car's story. A QR card tucked in the window opens a page about the car on any phone with no app. The story is there even when the owner isn't.</p>
+  <div class="meta">
+    <div><b>Role</b>Everything from product to code</div>
+    <div><b>Status</b>Recruiting owners for testing</div>
+    <div><b>Site</b><a href="https://haditlong.com">haditlong.com</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shots" style="--n:2">
+    <figure class="shot"><img src="hil-home.jpg" width="1200" height="900" alt="The Had It Long? home page with a card tucked in a green 356 window and a phone showing the car page"><figcaption>The home page</figcaption></figure>
+    <figure class="shot"><img src="hil-car.jpg" width="1200" height="900" alt="The public page for a 1995 993 with how long the owner has had it and the story"><figcaption>A car page</figcaption></figure>
+    <figure class="shot"><img src="hil-note.jpg" width="1200" height="900" alt="What makes it special and the private note form"><figcaption>Leaving the owner a note</figcaption></figure>
+    <figure class="shot"><img src="hil-spotted.jpg" width="1200" height="900" alt="A Spotted list of saved cars with categories and private notes"><figcaption>A visitor's Spotted list</figcaption></figure>
+    <figure class="shot"><img src="hil-owner.jpg" width="1200" height="900" alt="The owner dashboard with scans and notes and recent activity"><figcaption>The owner dashboard</figcaption></figure>
+    <figure class="shot"><img src="hil-print.jpg" width="1200" height="900" alt="The print page for a tuck card with fold lines and a photo of one in a window"><figcaption>Printing a spare card</figcaption></figure>
+  </div>
+  <p class="note">Screenshots from the live site with my own cars.</p>
+</div>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="flow" style="--n:4">
+    <li><b>Scan</b>A visitor points their phone camera at the card. No app or account needed.</li>
+    <li><b>Read</b>The page starts with what onlookers always ask. How long has the owner had it and how did they get it?</li>
+    <li><b>Connect</b>Visitors can leave a private note that goes to the owner's email. They can also save the car to their Spotted list.</li>
+    <li><b>Manage</b>Owners edit their page and can turn it on or off. For Sale mode turns the note into "Ask about this car."</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Product decisions</h2>
+  <div class="decisions">
+    <div class="dec"><h3>Treat every page as public</h3><div><p>Pages never show the owner's name or plate or address. They stay out of search results. There's no public directory of cars. Uploaded photos are re-encoded to strip location data.</p><p class="why">A QR code is a link anyone can open. The safe default is to assume the whole world can see it.</p></div></div>
+    <div class="dec"><h3>Scanning isn't owning</h3><div><p>Each card has a permanent random link plus a private claim code. A card is claimed only after the owner confirms through an emailed link. Finding or photographing one is never enough to take over a car's page.</p><p class="why">The first scan is the main signup path. That makes it the place someone would try to abuse.</p></div></div>
+    <div class="dec"><h3>A code instead of a magic link</h3><div><p>To save cars visitors sign in with a 6-digit emailed code on the same page instead of a sign-in link.</p><p class="why">A phone camera opens its own browser. A link in email would sign in a different browser. The visitor would lose the car they meant to save.</p></div></div>
+    <div class="dec"><h3>Cut features that didn't earn their place</h3><div><p>Star ratings were built and tried and then removed. So was saving every scanned car automatically. A car is now simply on your list or not.</p><p class="why">One Add to Spotted button keeps each page about the car rather than about ratings.</p></div></div>
+    <div class="dec"><h3>Change the page and never the print</h3><div><p>The QR code holds only a permanent link. The page behind it can change or move to a new owner or be switched off. Nothing gets reprinted.</p><p class="why">Printed cards live in the world for years. The link has to outlast every other decision.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Built with</h2>
+    <ul class="list"><li>Built with Claude Code and Cursor</li><li>Next.js on Vercel</li><li>Postgres on Neon</li><li>Resend for notes and sign-in codes</li><li>Vercel Blob for photos</li><li>An admin side for print batches and codes</li></ul>
+  </div>
+  <div>
+    <h2>What's next</h2>
+    <ul class="list"><li>Put printed cards in owners' cars and watch how meets actually use them</li><li>A trademark review before the site goes into search results</li></ul>
+  </div>
+</div></section>
+
+</main>
+
+<div class="wrap next"><a href="rosie.html">← Rosie</a><a href="jobtracker.html">Next: Job search system →</a></div>
+</body>
+</html>

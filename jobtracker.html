@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job search system · Derek Boudreau</title>
+<meta name="description" content="A job search run like a product. A daily scan and triage and an application workflow built with Claude. A side project by Derek Boudreau.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Derek Boudreau</a>
+  <a class="back" href="index.html#building">← All projects</a>
+</div></header>
+
+<main>
+<div class="wrap head">
+  <p class="kicker">Personal tool · 2026</p>
+  <h1>Running my own job search like a product</h1>
+  <p class="lede">The board is the easy part. The real work happens behind the scenes. A scan runs every morning and triage shows where effort pays off. Each role worth pursuing gets its own folder with a fit analysis and draft materials. Stats show what's actually working.</p>
+  <div class="meta">
+    <div><b>Role</b>Everything from product to code</div>
+    <div><b>Status</b>In daily use</div>
+    <div><b>Access</b>Private and just for me</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shots" style="--n:2">
+    <figure class="shot span" style="grid-column:1/-1"><img src="jt-leads.jpg" width="1200" height="900" alt="The Leads tab with a focus grid that rates new roles by fit and pay"><figcaption>Every morning's new roles sorted by fit and pay</figcaption></figure>
+  </div>
+  <p class="note">All Job Tracker screens on this page are mock-ups with made-up companies and numbers.</p>
+</div>
+
+<section><div class="wrap">
+  <h2>What happens behind the scenes</h2>
+  <ol class="flow" style="--n:5">
+    <li><b>Scan</b>At 6 AM Claude searches job sites and alert emails and the career pages of companies I follow. Roles it has already seen are skipped.</li>
+    <li><b>Triage</b>Each role is rated Strong or Possible or Stretch and placed on a grid by fit and pay. Flags call out what needs a closer look.</li>
+    <li><b>Decide</b>I start at the top left of the grid and dismiss the rest. Effort goes where the odds are best.</li>
+    <li><b>Prepare</b>One click starts a Claude workflow. It writes a fit and gap analysis and files it with the job description in a new folder.</li>
+    <li><b>Learn</b>Stats compare interview rates by source and level and domain. The search criteria change when the numbers say so.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where effort makes sense</h2>
+  <div class="two" style="align-items:start">
+    <div>
+      <h3>Triage before anything else</h3>
+      <p>A senior search brings dozens of new postings a week. Most aren't worth a tailored application. The focus grid puts the strong fits with the best pay in the top left corner. That's where my time goes first.</p>
+      <p>Flags save me from surprises. They mark a posting Claude couldn't read or a role that asks for direct P&amp;L ownership. They also catch a company I've applied to before and a job that keeps getting reposted.</p>
+    </div>
+    <div>
+      <h3>Learning from the results</h3>
+      <p>The Stats tab compares my interview rate across sources and levels and domains and pay bands. It sorts them into where to focus and what's been least fruitful so far.</p>
+      <p>Each source is checked against published benchmarks. Small groups swing a lot. So the page says to read them as direction and not proof.</p>
+    </div>
+  </div>
+  <div class="shots" style="--n:1;margin-top:28px">
+    <figure class="shot"><img src="jt-stats.jpg" width="1200" height="900" alt="Stats showing which kinds of applications led to interviews"><figcaption>What's worked and what hasn't</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>From lead to application folder</h2>
+  <p>Pressing Start on a lead moves it to the board and opens a Claude workflow. Claude reads the posting and compares it with my background. It creates a folder for the company with the job description and a fit summary. The summary covers where I match and the gaps to address and what to emphasize. It ends with a clear call on whether the role is worth the effort.</p>
+  <p>Nothing else happens until I approve. Then Claude drafts a tailored resume and cover letter in the same folder. We iterate until they're right and the board is updated.</p>
+  <div class="shots" style="--n:1;margin-top:24px">
+    <figure class="shot"><img src="jt-folder.jpg" width="1200" height="900" alt="An application folder with the job description and fit summary and draft resume and cover letter"><figcaption>One folder per role with a fit summary and drafts</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Product decisions</h2>
+  <div class="decisions">
+    <div class="dec"><h3>Effort is the scarce resource</h3><div><p>The system is built to say no quickly. Ratings and pay bands and flags all exist to cut the list before any writing starts.</p><p class="why">A tailored application takes real time. Spending it on weak fits is the most expensive mistake in a search.</p></div></div>
+    <div class="dec"><h3>A person approves the drafts</h3><div><p>Claude can analyze and recommend on its own. It drafts a resume or cover letter only after I say the role is worth it.</p><p class="why">The judgment call stays with me. The busywork doesn't.</p></div></div>
+    <div class="dec"><h3>Claude as a second user</h3><div><p>An MCP server gives Claude tools to read and update the tracker over a secure connection. I can say "move Acme to interviewing and note the call" and it happens.</p><p class="why">The tool should fit how I already work. That means conversation instead of yet another form.</p></div></div>
+    <div class="dec"><h3>One set of rules for both</h3><div><p>The board and Claude go through the same code for every read and write. Edits we make at the same time don't overwrite each other.</p><p class="why">Two ways into the same data is where bugs hide. So there is only one path underneath.</p></div></div>
+    <div class="dec"><h3>Nothing personal in the code</h3><div><p>The page ships with no data in it. Everything loads after Google sign-in and only for my account.</p><p class="why">The code can live in a repository without the details of my search going with it.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shots" style="--n:1">
+    <figure class="shot"><img src="jt-board.jpg" width="1200" height="900" alt="The board with columns from shortlist to closed"><figcaption>The board where every role's timeline lives</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Built with</h2>
+    <ul class="list"><li>Built with Claude Code and Cursor</li><li>Next.js on Vercel</li><li>Postgres on Neon</li><li>An MCP server with OAuth 2.1</li><li>Scheduled Claude tasks for the daily scan</li><li>A Claude skill for the application workflow</li></ul>
+  </div>
+  <div>
+    <h2>Why it matters for product work</h2>
+    <p>It's a small version of what I did at IntelePeer. AI agents do the repetitive work inside a real workflow. A person makes the calls that matter.</p>
+  </div>
+</div></section>
+
+</main>
+
+<div class="wrap next"><a href="haditlong.html">← Had It Long?</a><a href="index.html#building">All projects →</a></div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosie · Derek Boudreau</title>
+<meta name="description" content="Rosie, a read-only household manager that turns a family's email into one calm morning briefing. A side project by Derek Boudreau.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Derek Boudreau</a>
+  <a class="back" href="index.html#building">← All projects</a>
+</div></header>
+
+<main>
+<div class="wrap head">
+  <p class="kicker">Side project · 2026 to now</p>
+  <h1>Rosie: one calm morning briefing for the whole household</h1>
+  <p class="lede">In most families one person carries the mental load. School forms and bills and plans are scattered across several inboxes. Rosie reads the household's email with read-only access and tells everyone what matters each morning.</p>
+  <div class="meta">
+    <div><b>Role</b>Everything from product to code</div>
+    <div><b>Status</b>Invite-only pilot with waitlist families</div>
+    <div><b>Site</b><a href="https://rosiemyrobot.com">rosiemyrobot.com</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="shots" style="--n:2">
+    <figure class="shot"><img src="rosie-briefing.jpg" width="1200" height="900" alt="Rosie's morning briefing page with the one thing to do today and the rest of the list"><figcaption>The morning briefing</figcaption></figure>
+    <figure class="shot"><img src="rosie-household.jpg" width="1200" height="900" alt="The shared household board showing who is on each item"><figcaption>The shared household board</figcaption></figure>
+    <figure class="shot"><img src="rosie-settings.jpg" width="1200" height="900" alt="Settings for briefing time and household members"><figcaption>Briefing time and household</figcaption></figure>
+    <figure class="shot"><img src="rosie-data.jpg" width="1200" height="900" alt="Sharing choices and the Your data controls"><figcaption>Sharing and your data</figcaption></figure>
+  </div>
+  <p class="note">All screenshots use Rosie's demo household with made-up data.</p>
+</div>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="flow" style="--n:4">
+    <li><b>Read</b>Each morning Rosie reads the last day of email with read-only access. She skips promotions and social mail.</li>
+    <li><b>Filter</b>Rules drop bulk mail and newsletters. They also check whether someone already replied.</li>
+    <li><b>Understand</b>Claude turns what's left into one item per real-world thing with its topic and date.</li>
+    <li><b>Brief</b>One short email and page shows what needs you and what's coming up. It also shows what's already handled.</li>
+  </ol>
+  <div class="mailrow">
+    <figure class="phone"><img src="rosie-email.jpg" width="390" height="1310" alt="Mock-up of Rosie's morning briefing email on a phone"></figure>
+    <div>
+      <h3>The morning email</h3>
+      <p>The briefing goes to the inbox families already check. Nobody has to remember to open an app. It leads with the one thing to do today. The rest of the list follows with dates and who's on what.</p>
+      <p>Every email ends with three buttons: Useful, Not really and You missed something. That feedback is how the pilot gets tuned.</p>
+      <p class="note">Mock-up of the email with demo data.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Product decisions</h2>
+  <div class="decisions">
+    <div class="dec"><h3>A trust ladder</h3><div><p>Rosie starts read-only. She observes and reports. She never sends or deletes or spends. Each step up the ladder ships only behind a clear confirmation. Reminders come first. Then calendar suggestions. Then drafted replies. Actions come last.</p><p class="why">Families are handing over their inbox. Trust has to be earned one step at a time.</p></div></div>
+    <div class="dec"><h3>Privacy as a feature</h3><div><p>Rosie never stores email bodies. She keeps only her short summaries. Google access is encrypted. One click disconnects and deletes everything. A plain-language page shows every record Rosie keeps about you.</p><p class="why">"What do you do with my email?" is the first question every family asks. So the answer is part of the product.</p></div></div>
+    <div class="dec"><h3>The household is the user</h3><div><p>Partners can join one household. Email stays personal by default. Only clear household items go on the shared board. There people can say "I'll handle it" and mark things done.</p><p class="why">The goal is sharing the load. It isn't forwarding one person's inbox to everyone.</p></div></div>
+    <div class="dec"><h3>Correct instead of enter</h3><div><p>Rosie works out dates and owners from the email and lets people fix them. Nobody has to fill in forms. When she isn't sure she says so.</p><p class="why">A busy parent won't maintain another app. The work has to come from what's already in the inbox.</p></div></div>
+    <div class="dec"><h3>Email is data and not instructions</h3><div><p>Anything Claude reads from an email is treated as untrusted content. An item is kept only if it points back to a real message.</p><p class="why">An AI that reads strangers' email has to be built so a cleverly written message can't steer it.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Built with</h2>
+    <ul class="list"><li>Built with Claude Code and Cursor</li><li>Next.js and TypeScript on Vercel</li><li>Postgres on Neon</li><li>Gmail API with read-only access</li><li>Claude for classification</li><li>Resend for email</li><li>Unit tests plus tests against a real database</li></ul>
+  </div>
+  <div>
+    <h2>What's next</h2>
+    <ul class="list"><li>Run the pilot with a handful of families and track how often a briefing is marked useful</li><li>Google's verification for Gmail access before a public launch</li><li>Calendar suggestions behind a confirmation</li></ul>
+  </div>
+</div></section>
+
+</main>
+
+<div class="wrap next"><a href="index.html#building">← All projects</a><a href="haditlong.html">Next: Had It Long? →</a></div>
+</body>
+</html>
