@@ -76,6 +76,7 @@
 <section><div class="wrap">
   <h2>How it's built</h2>
   <p>Everything lives in one Postgres database. Jobs with their timelines live there. So do the leads and the company watchlist and the search criteria. The board and Claude are two doors into the same data.</p>
+  <p>None of it runs on my laptop. It's a live web app hosted in the cloud. Vercel runs the board and the API and the MCP server. Neon runs the database. The daily scan is a scheduled Claude task. So the tracker works from my phone and Claude can reach it from anywhere.</p>
   <div class="arch" role="img" aria-label="The board goes through the app API and Claude goes through the MCP server. Both use the same shared rules to reach one Postgres database.">
     <div class="node a1">Board<span>The web page</span></div>
     <div class="arr r1">→</div>
@@ -88,7 +89,9 @@
     <div class="arr m2">→</div>
     <div class="node d1 db">Postgres on Neon<span>Jobs · leads · watchlist · criteria</span></div>
   </div>
-  <p style="margin-top:22px">The board talks to the app's API. Claude connects through an MCP server and gets 21 tools to read and update the tracker. Both go through the same rules underneath. Any AI assistant that speaks MCP could work with the same data.</p>
+  <p class="note" style="margin-top:10px">Hosted on Vercel · database on Neon · daily scan scheduled in Claude</p>
+  <p style="margin-top:18px">The board talks to the app's API. Claude connects through an MCP server and gets 21 tools to read and update the tracker. Both go through the same rules underneath. Any AI assistant that speaks MCP could work with the same data.</p>
+  <p>The application folders are the one part that lives on my computer. Claude files the job description and fit summary and drafts next to my other resumes.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -111,7 +114,7 @@
 <section><div class="wrap two">
   <div>
     <h2>Built with</h2>
-    <ul class="list"><li>Built with Claude Code and Claude</li><li>Next.js on Vercel</li><li>Postgres on Neon</li><li>Google sign-in for multiple users</li><li>An MCP server with OAuth 2.1</li><li>Scheduled Claude tasks for the daily scan</li><li>A Claude skill for the application workflow</li></ul>
+    <ul class="list"><li>Built with Claude Code and Claude</li><li>Next.js hosted on Vercel</li><li>Postgres hosted on Neon</li><li>Google sign-in for multiple users</li><li>An MCP server with OAuth 2.1</li><li>Scheduled Claude tasks for the daily scan</li><li>A Claude skill for the application workflow</li></ul>
   </div>
   <div>
     <h2>Why it matters for product work</h2>
