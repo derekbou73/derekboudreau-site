@@ -74,6 +74,24 @@
 </div></section>
 
 <section><div class="wrap">
+  <h2>How it's built</h2>
+  <p>Everything lives in one Postgres database. Jobs with their timelines live there. So do the leads and the company watchlist and the search criteria. The board and Claude are two doors into the same data.</p>
+  <div class="arch" role="img" aria-label="The board goes through the app API and Claude goes through the MCP server. Both use the same shared rules to reach one Postgres database.">
+    <div class="node a1">Board<span>The web page</span></div>
+    <div class="arr r1">→</div>
+    <div class="node a2">App API<span>After Google sign-in</span></div>
+    <div class="node b1 cl">Claude<span>Chat · daily scan · workflow</span></div>
+    <div class="arr r2">→</div>
+    <div class="node b2 cl">MCP server<span>OAuth · 21 tools</span></div>
+    <div class="arr m1">→</div>
+    <div class="node c1">Shared rules<span>One path for every read and write</span></div>
+    <div class="arr m2">→</div>
+    <div class="node d1 db">Postgres on Neon<span>Jobs · leads · watchlist · criteria</span></div>
+  </div>
+  <p style="margin-top:22px">The board talks to the app's API. Claude connects through an MCP server and gets 21 tools to read and update the tracker. Both go through the same rules underneath. Any AI assistant that speaks MCP could work with the same data.</p>
+</div></section>
+
+<section><div class="wrap">
   <h2>Product decisions</h2>
   <div class="decisions">
     <div class="dec"><h3>Effort is the scarce resource</h3><div><p>The system is built to say no quickly. Ratings and pay bands and flags all exist to cut the list before any writing starts.</p><p class="why">A tailored application takes real time. Spending it on weak fits is the most expensive mistake in a search.</p></div></div>
