@@ -29,7 +29,7 @@
 
 <div class="wrap">
   <div class="shots" style="--n:2">
-    <figure class="shot span" style="grid-column:1/-1"><img src="jt-leads.jpg" width="1200" height="900" alt="The Leads tab with a focus grid that rates new roles by fit and pay"><figcaption>Every morning's new roles sorted by fit and pay</figcaption></figure>
+    <figure class="shot span" style="grid-column:1/-1"><img src="jt-leads.jpg" width="1200" height="900" alt="The Leads tab with a focus grid that rates new roles by fit"><figcaption>Every morning's new roles sorted by fit</figcaption></figure>
   </div>
   <p class="note">All Job Tracker screens on this page are mock-ups with made-up companies and numbers.</p>
 </div>
@@ -38,8 +38,8 @@
   <h2>What happens behind the scenes</h2>
   <ol class="flow" style="--n:5">
     <li><b>Scan</b>At 6 AM Claude searches job sites and alert emails and the career pages of companies I follow. Roles it has already seen are skipped.</li>
-    <li><b>Triage</b>Each role is rated Strong or Possible or Stretch and placed on a grid by fit and pay. Flags call out what needs a closer look.</li>
-    <li><b>Decide</b>I start at the top left of the grid and dismiss the rest. Effort goes where the odds are best.</li>
+    <li><b>Triage</b>Each role is rated Strong or Possible or Stretch and placed on a grid by fit. Flags call out what needs a closer look.</li>
+    <li><b>Decide</b>I start with the strongest fits. Effort goes where I can add the most.</li>
     <li><b>Prepare</b>One click starts a Claude workflow. It writes a fit and gap analysis and files it with the job description in a new folder.</li>
     <li><b>Learn</b>Stats compare interview rates by source and level and domain. The search criteria change when the numbers say so.</li>
   </ol>
@@ -50,12 +50,12 @@
   <div class="two" style="align-items:start">
     <div>
       <h3>Triage before anything else</h3>
-      <p>A senior search brings dozens of new postings a week. Most aren't worth a tailored application. The focus grid puts the strong fits with the best pay in the top left corner. That's where my time goes first.</p>
+      <p>A senior search brings dozens of new postings a week. Each one I pursue gets a tailored application, so choosing well matters. The focus grid puts the strongest fits in the top left corner. That's where my time goes first.</p>
       <p>Flags save me from surprises. They catch a company I've applied to before and a job that keeps getting reposted.</p>
     </div>
     <div>
       <h3>Learning from the results</h3>
-      <p>The Stats tab compares my interview rate across sources and levels and domains and pay bands. It sorts them into where to focus and what's been least fruitful so far.</p>
+      <p>The Stats tab compares my interview rate across sources and levels and domains. It shows where to focus next.</p>
       <p>Each source is checked against published benchmarks.</p>
     </div>
   </div>
@@ -67,7 +67,7 @@
 <section><div class="wrap">
   <h2>From lead to application folder</h2>
   <p>Pressing Start on a lead moves it to the board and opens a Claude workflow. Claude reads the posting and compares it with my background. It creates a folder for the company with the job description and a fit summary. The summary covers where I match and the gaps to address and what to emphasize. It ends with a clear call on whether the role is worth the effort.</p>
-  <p>Nothing else happens until I approve. Then Claude drafts a tailored resume and cover letter in the same folder. We iterate until they're right and the board is updated.</p>
+  <p>Nothing else happens until I approve. Then Claude prepares first drafts of a tailored resume and cover letter in the same folder. I review and edit them until they're right, and the board is updated.</p>
   <div class="shots" style="--n:1;margin-top:24px">
     <figure class="shot"><img src="jt-folder.jpg" width="1200" height="900" alt="An application folder with the job description and fit summary and draft resume and cover letter"><figcaption>One folder per role with a fit summary and drafts</figcaption></figure>
   </div>
@@ -107,8 +107,8 @@
 <section><div class="wrap">
   <h2>Product decisions</h2>
   <div class="decisions">
-    <div class="dec"><h3>Effort is the scarce resource</h3><div><p>The system is built to say no quickly. Ratings and pay bands and flags all exist to cut the list before any writing starts.</p><p class="why">A tailored application takes real time. Spending it on weak fits is the most expensive mistake in a search.</p></div></div>
-    <div class="dec"><h3>A person approves the drafts</h3><div><p>Claude can analyze and recommend on its own. It drafts a resume or cover letter only after I say the role is worth it.</p><p class="why">The judgment call stays with me. The busywork doesn't.</p></div></div>
+    <div class="dec"><h3>Effort is the scarce resource</h3><div><p>The system helps me focus early. Ratings and flags narrow the list before any writing starts.</p><p class="why">A tailored application takes real time. It should go to the roles where I'm a genuine fit.</p></div></div>
+    <div class="dec"><h3>A person approves the drafts</h3><div><p>Claude can analyze and recommend on its own. It starts a resume or cover letter draft only after I decide the role is worth it. I review and edit every draft before it goes out.</p><p class="why">The judgment call stays with me. The busywork doesn't.</p></div></div>
     <div class="dec"><h3>Claude as a second user</h3><div><p>An MCP server gives Claude tools to read and update the tracker over a secure connection. I can say "move Acme to interviewing and note the call" and it happens.</p><p class="why">The tool should fit how I already work. That means conversation instead of yet another form.</p></div></div>
     <div class="dec"><h3>One set of rules for both</h3><div><p>The board and Claude go through the same code for every read and write. Edits we make at the same time don't overwrite each other.</p><p class="why">Two ways into the same data is where bugs hide. So there is only one path underneath.</p></div></div>
     <div class="dec"><h3>Nothing personal in the code</h3><div><p>The page ships with no data in it. Everything loads after Google sign-in. It's just me today but it's built for more users. Anyone approved can sign in with their own Google account.</p><p class="why">The code can live in a repository without anyone's search going with it. Opening it to others is a setting and not a rebuild.</p></div></div>
